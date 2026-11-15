@@ -89,7 +89,7 @@ The diagrams and detailed explanations are in
 ├── docs/                 Technical guides, report support, and Mermaid diagrams
 ├── k8s/                  Namespace, app, database, cache, and RBAC manifests
 ├── public/               Browser JavaScript and CSS
-├── scripts/              EJS-aware formatting helper
+├── scripts/              Formatting helpers and seed/demo scripts
 ├── src/
 │   ├── config/           MongoDB, Redis, and Kubernetes clients
 │   ├── middleware/       Express async/error handling
@@ -98,9 +98,12 @@ The diagrams and detailed explanations are in
 │   ├── runtime/          Worker process and per-actor request queue
 │   ├── services/         Actor coordination and Kubernetes operations
 │   └── views/            EJS application pages
+├── test/                 Node-based validation and integration tests
 ├── .env.example
+├── cookbook.md           Quick-reference operational recipes and deployment steps
 ├── docker-compose.yml
-└── Dockerfile
+├── Dockerfile
+└── package.json
 ```
 
 ## Requirements
@@ -243,8 +246,16 @@ Format supported project files (including EJS templates):
 npm run format
 ```
 
-There is no automated test script or checked-in test suite in `package.json`.
-Manual verification scenarios and their expected results are documented in
+Run the built-in Node test suite:
+
+```powershell
+npm test
+npm run test:integration
+```
+
+The repository includes Node-based tests under `test/`, and the integration
+check exercises the live actor flows when `ACTORLAB_API_URL` is configured.
+Additional manual verification scenarios and expected results are documented in
 [Testing and validation](docs/TESTING_AND_VALIDATION.md).
 
 ## Screenshots
@@ -261,6 +272,7 @@ fuller list and possible next steps.
 
 ## Documentation map
 
+- [Quick-start cookbook](cookbook.md)
 - [Project overview](docs/PROJECT_OVERVIEW.md)
 - [Problem statement and objectives](docs/PROBLEM_STATEMENT.md),
   [scope](docs/OBJECTIVES_AND_SCOPE.md)
